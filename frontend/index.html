@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disaster Response Resource Tracker</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="panel">
+        <div class="panel-section">
+          <p class="eyebrow">Crisis Mapping</p>
+          <h1>Disaster Response Resource Tracker</h1>
+          <p class="intro">
+            Track shelters, hospitals, volunteers, and emergency requests around your live GPS location.
+          </p>
+        </div>
+
+        <div class="panel-section">
+          <h2>VIT-AP Access</h2>
+          <form id="login-form" class="stack">
+            <input id="name" type="text" placeholder="Your name (optional)" />
+            <input
+              id="email"
+              type="email"
+              placeholder="Enter your VIT-AP email (example: yourname.23bce00000@vitapstudent.ac.in)"
+              required
+            />
+            <button type="submit">Login / Sign Up with VIT-AP Email</button>
+          </form>
+          <p class="hint">Use any email ending with <code>@vitapstudent.ac.in</code>. Student access does not need a password.</p>
+          <div id="auth-box" class="auth-box">Not logged in yet.</div>
+        </div>
+
+        <div class="panel-section controls">
+          <h2>Resource Search</h2>
+          <button id="locate-btn">Use My GPS Location</button>
+          <button id="shelters-btn">Find Nearby Shelters</button>
+          <button id="hospitals-btn">Find Nearby Hospitals</button>
+          <button id="refresh-btn">Refresh All Markers</button>
+        </div>
+
+        <div class="panel-section">
+          <h2>Create Emergency Request</h2>
+          <p class="hint">Click anywhere on the map to fill coordinates automatically.</p>
+          <form id="request-form" class="stack">
+            <input id="request-type" type="text" placeholder="Request type" required />
+            <textarea id="request-description" rows="3" placeholder="Describe the emergency" required></textarea>
+            <select id="urgency-level">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+            <input id="request-lat" type="number" step="any" placeholder="Latitude" required />
+            <input id="request-lng" type="number" step="any" placeholder="Longitude" required />
+            <button id="ai-triage-btn" type="button">Generate AI Response</button>
+            <div id="ai-response-box" class="ai-response-box">
+              <strong>Gemini response will appear here.</strong>
+            </div>
+            <button type="submit">Submit Emergency Request</button>
+          </form>
+        </div>
+
+        <div class="panel-section legend">
+          <h2>Nearest Help</h2>
+          <div id="recommendation-box" class="recommendation-box">
+            Submit an emergency request to see the nearest helpful location.
+          </div>
+        </div>
+
+        <div class="panel-section legend">
+          <h2>Map Legend</h2>
+          <div><span class="legend-dot user"></span>User location</div>
+          <div><span class="legend-dot shelter"></span>Shelters</div>
+          <div><span class="legend-dot hospital"></span>Hospitals</div>
+          <div><span class="legend-dot request"></span>Emergency requests</div>
+          <div><span class="legend-dot volunteer"></span>Volunteers</div>
+        </div>
+
+        <div class="panel-section">
+          <h2>Status</h2>
+          <div id="status-box" class="status-box">Ready. Start by detecting your GPS location.</div>
+        </div>
+      </aside>
+
+      <main class="map-panel">
+        <div id="map"></div>
+      </main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./api.js"></script>
+    <script src="./map.js"></script>
+  </body>
+</html>
